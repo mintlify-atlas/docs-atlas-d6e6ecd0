@@ -1,0 +1,77 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Analizador de Llamadas Pro (Coyprot)",
+  "projectDescription": "Advanced forensic tool for analyzing call detail records (CDR), multilevel geolocation of cell towers, and generation of interactive HTML reports with maps and statistical charts.",
+  "theme": "linden",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "installation"]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/data-processing",
+              "concepts/geolocation",
+              "concepts/report-generation"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/loading-data",
+              "guides/column-mapping",
+              "guides/managing-attachments",
+              "guides/ftp-upload"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/configuration",
+              "reference/cell-database",
+              "reference/project-structure",
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Intelligent column mapping assistant for any Excel/CSV format",
+    "Multi-level geocoding: GPS native → Cell tower DB → Municipality inference",
+    "Interactive HTML dashboard with animated charts (hourly trends, top contacts)",
+    "Three types of interactive maps: clustered markers, chronological routes, heat map",
+    "Multi-PDF document management with category support (Financial, Judicial, etc.)",
+    "Phone number normalization to eliminate duplicates (country code stripping)",
+    "FTP upload with shareable link generation",
+    "Alias assignment for key phone numbers across all visualizations",
+    "Both GUI (Tkinter) and CLI execution modes"
+  ],
+  "publicApiSurface": [
+    "DataProcessingService.load_and_process(path, column_mapping)",
+    "GeocodingService.geocode_by_cell_db(df)",
+    "GeocodingService.geocode_by_municipality(df)",
+    "PhoneService.normalize(number)",
+    "generar_informe_html(df, output_dir, ...)",
+    "generar_datos_llamadas_json(df, output_path, nombres_asignados)",
+    "generar_mapa_agrupado(df, output_path)",
+    "generar_mapa_rutas(df, output_path)",
+    "generar_mapa_calor(df, output_path)",
+    "generar_grafico_top_llamadas(df, output_path, nombres_asignados)",
+    "generar_grafico_horario_llamadas(df, output_path)",
+    "generar_grafico_top_ubicacion(df, output_path, nombres_asignados)",
+    "subir_archivo_ftp(local_path, remote_filename)",
+    "CellGeocoder.lookup(cell_name)",
+    "python src/gui.py (GUI mode)",
+    "python run.py (CLI mode)"
+  ]
+}
